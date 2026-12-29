@@ -85,7 +85,7 @@ Algunas funciones necesitan programas aparte: Node.js 22 o posterior y Chrome pa
 
 ## Autores
 
-Las cuatro `sc-*` son de este repositorio. Las otras quince son trabajo de sus autores: aquí no se copian, el instalador las descarga de su repositorio e incluye su licencia.
+Las cuatro `sc-*` y el instalador son de este repositorio, con licencia [MIT](LICENSE). Las otras quince son trabajo de sus autores: aquí no se copian, el instalador las descarga de su repositorio e incluye su licencia.
 
 | Skills | Autor | Licencia |
 |---|---|---|
