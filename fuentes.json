@@ -1,0 +1,60 @@
+{
+  "diseno": [
+    {
+      "repo": "wondelai/skills",
+      "commit": "5702729f134fbaeb290d59ef438f561826affcb1",
+      "licencia": "MIT",
+      "skills": {
+        "refactoring-ui": "refactoring-ui",
+        "web-typography": "web-typography",
+        "ux-heuristics": "ux-heuristics",
+        "design-everyday-things": "design-everyday-things",
+        "microinteractions": "microinteractions",
+        "lean-ux": "lean-ux"
+      }
+    },
+    {
+      "repo": "sbrudz/agent-skills",
+      "commit": "6761001798d865b6283ba740701bce772152fe74",
+      "licencia": "MIT",
+      "skills": {"ux-design-principles": "skills/ux-design-principles"}
+    },
+    {
+      "repo": "nerdstalker/ui-ux-fixer",
+      "commit": "2a85782c8e15d73aea571ed4d0b18d95433389fe",
+      "licencia": "MIT",
+      "skills": {"ui-ux-fixer": "."}
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "commit": "a851fc5c2084ce581d521cc23ada0ba29b6a25d7",
+      "licencia": "MIT",
+      "skills": {"design-taste-frontend": "skills/taste-skill"}
+    },
+    {
+      "repo": "Nutlope/hallmark",
+      "commit": "ffed480cc06a3fabef4254b8879c7a35e20837fb",
+      "licencia": "MIT",
+      "skills": {"hallmark": "skills/hallmark"}
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "477bcb28c9812b385cb51a4605ddf30d7b2266e2",
+      "licencia": "MIT",
+      "skills": {"ui-ux-pro-max": ".claude/skills/ui-ux-pro-max"}
+    }
+  ],
+  "video": [
+    {
+      "repo": "heygen-com/hyperframes",
+      "commit": "ecc2396e89ba9502f4fc5129bb655dec93406f66",
+      "licencia": "Apache-2.0",
+      "skills": {
+        "hyperframes": "skills/hyperframes",
+        "hyperframes-cli": "skills/hyperframes-cli",
+        "hyperframes-registry": "skills/hyperframes-registry",
+        "media-use": "skills/media-use"
+      }
+    }
+  ]
+}
