@@ -1,0 +1,8 @@
+[
+  {"query": "Cada semana te pido que conviertas las actas del consejo estudiantil en un resumen con acuerdos y responsables, siempre con el mismo formato. Convierte ese proceso en una skill reutilizable para no explicártelo cada vez.", "should_trigger": true},
+  {"query": "Tengo una skill en ~/.claude/skills/facturas que casi nunca se activa cuando le pido leer recibos. ¿Me ayudas a ver qué tiene mal la descripción y a probarla?", "should_trigger": true},
+  {"query": "tengo un montón de skills instaladas y me pierdo, cuál me conviene para hacer una presentación de resultados para mis profes?", "should_trigger": true},
+  {"query": "Escribe un resumen de una página sobre qué habilidades blandas debería practicar un estudiante de 16 años.", "should_trigger": false},
+  {"query": "Busca en internet una skill de terceros para generar diagramas e instálamela.", "should_trigger": false},
+  {"query": "Agrega un permiso en settings.json para que no me pidas confirmación al ejecutar npm test.", "should_trigger": false}
+]

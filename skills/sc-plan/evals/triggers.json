@@ -1,0 +1,8 @@
+[
+  {"query": "Quiero abrir un club de robótica en mi colegio y no sé por dónde empezar. Ayúdame a organizarlo por fases, con tareas, qué depende de qué y qué puede salir mal.", "should_trigger": true},
+  {"query": "Tengo la idea de una app para que los vecinos compartan herramientas. Hazme un roadmap con el alcance, los hitos y cómo sabré que funcionó.", "should_trigger": true},
+  {"query": "llevo meses con el proyecto de la revista escolar y no avanza, cada vez le metemos mas cosas. ayudame a replantear el plan", "should_trigger": true},
+  {"query": "¿A qué hora es mañana mi reunión de planificación con el equipo?", "should_trigger": false},
+  {"query": "Explícame la diferencia entre un plan de ahorro y un plan de pensiones para una tarea de economía.", "should_trigger": false},
+  {"query": "Revisa la accesibilidad y la jerarquía visual de la pantalla de inscripción de mi app y dime qué corregir.", "should_trigger": false}
+]

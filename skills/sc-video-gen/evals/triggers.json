@@ -1,0 +1,8 @@
+[
+  {"query": "Quiero un reel de 30 segundos para que la gente se apunte al club de ciencias. Tengo algunas grabaciones del laboratorio. Empieza por el brief y el guion por escenas.", "should_trigger": true},
+  {"query": "Escríbeme el guion y el storyboard de un video explicativo de un minuto sobre por qué el cielo es azul, con voz en off y subtítulos.", "should_trigger": true},
+  {"query": "ya tengo el video final.mp4 y el srt, revisalo antes de que lo suba: fotogramas, ritmo, audio y subtitulos", "should_trigger": true},
+  {"query": "Resúmeme en cinco puntos de qué trata la película Interstellar.", "should_trigger": false},
+  {"query": "En mi página web el reproductor de video no carga en Safari y muestra un error de códec. ¿Qué puede ser?", "should_trigger": false},
+  {"query": "Diseña la portada estática en PDF de mi informe de biología.", "should_trigger": false}
+]

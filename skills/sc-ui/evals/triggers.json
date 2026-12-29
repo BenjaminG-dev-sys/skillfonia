@@ -1,0 +1,10 @@
+[
+  {"query": "Necesito un brief de diseño y una dirección visual para la web de una cafetería de barrio que tuesta su propio café. Todavía no hay nada hecho.", "should_trigger": true},
+  {"query": "Vamos a diseñar desde cero la pantalla de reservas de la cancha del colegio: primero el brief, luego el estilo, los estados y al final una revisión de accesibilidad.", "should_trigger": true},
+  {"query": "necesito un cartel para la feria de ciencias, quiero definir bien el estilo y a quien va dirigido antes de hacerlo", "should_trigger": true},
+  {"query": "Diseña la pantalla de inicio de mi app de tareas combinando todas mis skills de diseño, pero que salga un solo diseño coherente.", "should_trigger": true},
+  {"query": "Hazme un gráfico de barras con las ventas por mes a partir de este CSV: ene 120, feb 180, mar 90.", "should_trigger": false},
+  {"query": "El botón de guardar de mi formulario en React lanza 'Cannot read properties of undefined'. Encuentra el fallo.", "should_trigger": false},
+  {"query": "Diseña el esquema de base de datos para una app de reservas con usuarios, canchas y turnos.", "should_trigger": false},
+  {"query": "¿Qué libro me recomiendas para aprender tipografía web, el de Jason Santa Maria o alguno más nuevo?", "should_trigger": false}
+]
