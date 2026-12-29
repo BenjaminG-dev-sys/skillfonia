@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Portada de SkillFonia</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1280px;height:640px;background:#a90f2b;color:#fff;overflow:hidden;position:relative;font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
+h1{position:absolute;left:68px;top:44px;font-size:196px;font-weight:700;line-height:1;letter-spacing:-.035em}
+p{position:absolute;left:80px;top:254px;font-size:42px;font-weight:400;line-height:1.2}
+svg{position:absolute;inset:0}
+</style>
+<svg width="1280" height="640" fill="none"></svg>
+<h1>SkillFonia</h1>
+<p>19 skills de Claude Code. Un solo resultado.</p>
+<script>
+// 19 líneas, una por skill. Las cuatro propias van más claras; todas acaban en la misma nota.
+const s=document.querySelector('svg'),propias=[3,8,12,16],y=478;let o='',claras='';
+for(let i=0;i<19;i++){const a=342+i*15.6,p=propias.includes(i);
+ const giro=560+((i*7)%5)*26;
+ const l=`<path d="M0 ${a} H${120+((i*5)%7)*34} C ${giro} ${a}, ${giro-60} ${y}, 900 ${y}" stroke="${p?'#fff':'#f08a98'}" stroke-width="${p?4:2.5}"/>`;p?claras+=l:o+=l}
+o+=claras;
+o+=`<path d="M898 ${y} H1090" stroke="#fff" stroke-width="7"/>
+<ellipse cx="1118" cy="${y}" rx="50" ry="35" transform="rotate(-22 1118 ${y})" fill="#fff"/><path d="M1161 ${y-14} V286" stroke="#fff" stroke-width="9"/>`;
+s.innerHTML=o;
+</script>

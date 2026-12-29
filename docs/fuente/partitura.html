@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Partitura de sc-ui</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:900px;background:#fff;color:#1b1416;position:relative;font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
+svg{position:absolute;inset:0}
+text{font-family:inherit;fill:#1b1416}
+</style>
+<svg width="1200" height="900"></svg>
+<script>
+// Cada fila es una skill y cada compás una etapa. Fuente: skills/sc-ui/references/orquesta.md
+const filas=[['ux-design-principles',[0]],['lean-ux',[0]],['ui-ux-pro-max',[1]],['hallmark',[1]],['design-taste-frontend',[1,2]],
+['web-typography',[2]],['refactoring-ui',[2]],['design-everyday-things',[2]],['microinteractions',[2]],['ux-heuristics',[3]],['ui-ux-fixer',[3]]];
+// lugar dentro del compás, de izquierda a derecha
+const puesto={'ux-design-principles':0,'lean-ux':2,'ui-ux-pro-max':0,'hallmark':1.5,'design-taste-frontend':3,'web-typography':0,'refactoring-ui':1,'design-everyday-things':2,'microinteractions':3,'ux-heuristics':0,'ui-ux-fixer':2};
+const x0=330,an=205,rojo='#a90f2b',alto=56,y0=178;let o='';
+const nota=(x,y,c)=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="10" transform="rotate(-22 ${x} ${y})" fill="${c}"/><path d="M${x+12} ${y-4} V${y-37}" stroke="${c}" stroke-width="3"/>`;
+['Brief','Dirección','Diseño','Revisión'].forEach((t,i)=>o+=`<text x="${x0+i*an+16}" y="56" font-size="28" font-weight="700">${t}</text>`);
+// quien dirige
+o+=`<text x="${x0-24}" y="112" text-anchor="end" font-size="26" font-weight="700" style="fill:${rojo}">sc-ui dirige</text><path d="M${x0} 103 H${x0+4*an+4}" stroke="${rojo}" stroke-width="10"/>`;
+const fin=y0+10*alto;
+filas.forEach(([n,cs],i)=>{const y=y0+i*alto;
+ o+=`<text x="${x0-24}" y="${y+8}" text-anchor="end" font-size="24">${n}</text><path d="M${x0} ${y} H${x0+4*an}" stroke="#a79da0" stroke-width="1.5"/>`;
+ cs.forEach(c=>{const x=x0+c*an;
+  if(n==='design-taste-frontend'&&c===2)o+=`<rect x="${x+24}" y="${y-15}" width="${an-48}" height="30" fill="${rojo}"/><text x="${x+an/2}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="700" style="fill:#fff">construye</text>`;
+  else o+=nota(x+48+puesto[n]*36,y,'#1b1416');});});
+for(let i=0;i<=4;i++)o+=`<path d="M${x0+i*an} 108 V${fin}" stroke="#1b1416" stroke-width="${i==4?9:2}"/>`;
+o+=`<path d="M${x0+4*an-12} 108 V${fin}" stroke="#1b1416" stroke-width="2"/>`;
+o+=`<path d="M${x0} ${fin+58} H${x0+4*an+4}" stroke="${rojo}" stroke-width="10"/><text x="${x0-24}" y="${fin+67}" text-anchor="end" font-size="26" font-weight="700" style="fill:${rojo}">DESIGN.md</text>
+<text x="${x0}" y="${fin+106}" font-size="24">Todas las decisiones quedan en un único archivo.</text>`;
+document.querySelector('svg').innerHTML=o;
+</script>

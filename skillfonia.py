@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Batuta: instala las skills sc- y las que coordinan.
+"""SkillFonia: instala las skills sc- y las que coordinan.
 
-  python batuta.py                 instala todo (pregunta antes)
-  python batuta.py --simular       enseña el plan sin descargar ni escribir
-  python batuta.py --solo sc       solo un grupo: sc, diseno o video (se pueden combinar)
-  python batuta.py --reemplazar    cambia las que ya existen y guarda antes una copia
+  python skillfonia.py                 instala todo (pregunta antes)
+  python skillfonia.py --simular       enseña el plan sin descargar ni escribir
+  python skillfonia.py --solo sc       solo un grupo: sc, diseno o video (se pueden combinar)
+  python skillfonia.py --reemplazar    cambia las que ya existen y guarda antes una copia
 
 Descarga cada skill del repositorio de su autor, en una versión fija (fuentes.json).
 No ejecuta nada de lo descargado, no instala programas y no toca lo que ya tienes
@@ -112,7 +112,7 @@ def colocar(origen, destino, nombre, base, respaldo):
 
 
 def main():
-    ap = argparse.ArgumentParser(prog="batuta", description=__doc__,
+    ap = argparse.ArgumentParser(prog="skillfonia", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--solo", nargs="+", choices=GRUPOS, metavar="GRUPO", help="sc, diseno, video")
     ap.add_argument("--simular", action="store_true", help="no descarga ni escribe")
@@ -135,7 +135,7 @@ def main():
         accion = "nueva" if not existe else "reemplazar" if a.reemplazar else "se conserva"
         print("  %-24s %-12s %s" % (nombre, accion, origen))
 
-    print("Batuta\nDestino: %s\n" % destino)
+    print("SkillFonia\nDestino: %s\n" % destino)
     for p in propias:
         linea(p.name, "este repositorio")
     for f in fuentes:
@@ -153,7 +153,7 @@ def main():
         print("\nSimulación: se instalarían %d. No se ha descargado ni escrito nada." % total)
         return 0
     if trabajos and not shutil.which("git"):
-        print("\nFalta git. Instálalo desde https://git-scm.com o usa: python batuta.py --solo sc")
+        print("\nFalta git. Instálalo desde https://git-scm.com o usa: python skillfonia.py --solo sc")
         return 1
     if not a.si:
         try:
@@ -170,7 +170,7 @@ def main():
         respaldo = destino.parent / "skills-respaldo" / time.strftime("%Y%m%d-%H%M%S")
     bien, mal = [], []
     # Junto al destino: renombrar solo es inmediato dentro del mismo disco
-    base = Path(tempfile.mkdtemp(prefix=".batuta-", dir=str(destino.parent)))
+    base = Path(tempfile.mkdtemp(prefix=".skillfonia-", dir=str(destino.parent)))
     try:
         def instalar(nombre, origen):
             try:
@@ -207,7 +207,7 @@ def main():
     if respaldo and respaldo.exists():
         print("Copia de las anteriores: %s" % respaldo)
     if mal:
-        print("Vuelve a ejecutar Batuta para reintentar: conserva las que ya están.")
+        print("Vuelve a ejecutar SkillFonia para reintentar: conserva las que ya están.")
     avisos = [t for t, uso in (("node", "taste, Hallmark y HyperFrames"), ("ffmpeg", "los videos"))
               if not shutil.which(t) for t in ["%s (para %s)" % (t, uso)]]
     if avisos:

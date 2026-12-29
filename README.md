@@ -1,62 +1,94 @@
-# sc-skills
+<p align="center">
+  <img src="docs/portada.png" alt="SkillFonia. 19 skills de Claude Code, un solo resultado. Diecinueve líneas se unen y terminan en una sola nota musical." width="100%" />
+</p>
 
-**Cuatro skills en español para Claude Code que planifican, diseñan, hacen videos y crean más skills.** Dirigen a otras 15 skills de código abierto para que el resultado sea uno solo, no quince opiniones.
+**SkillFonia instala 19 skills para Claude Code que trabajan como una orquesta: cuatro dirigen y quince tocan.** Pides un plan, un diseño o un video y recibes una sola propuesta, no quince opiniones.
 
-Se instalan juntas con **Batuta**, el instalador incluido.
+[Instalar](#instalar) · [Qué puedes pedir](#qué-puedes-pedir) · [Cómo sale un solo diseño](#cómo-sale-un-solo-diseño) · [Seguridad](#qué-hace-y-qué-no-hace-el-instalador) · [Autores](#autores)
 
 ## Instalar
 
 Necesitas [Claude Code](https://code.claude.com/docs/en/overview), [Python](https://www.python.org/downloads/) 3.8 o posterior y [git](https://git-scm.com).
 
 ```bash
-git clone https://github.com/BenjaminG-dev-sys/sc-skills.git
-cd sc-skills
-python batuta.py
+git clone https://github.com/BenjaminG-dev-sys/skillfonia.git
+python skillfonia/skillfonia.py
 ```
 
-Batuta enseña la lista, pregunta y copia 19 skills en `~/.claude/skills` (unos 53 MB). Si en tu equipo Python se llama `python3`, usa ese nombre.
+Te enseña la lista, pregunta y copia las skills en `~/.claude/skills` (unos 53 MB). Las que ya tengas se quedan como están. Si en tu equipo Python se llama `python3`, usa ese nombre.
+
+Después abre Claude Code y prueba:
+
+```text
+/sc-ui Diseña la web de una cafetería de barrio
+```
+
+<details>
+<summary>Más opciones: simular, instalar solo una parte, actualizar</summary>
+
+<br>
+
+Ejecútalas dentro de la carpeta `skillfonia`.
 
 | Quiero… | Comando |
 |---|---|
-| Ver qué haría, sin descargar nada | `python batuta.py --simular` |
-| Solo las cuatro propias | `python batuta.py --solo sc` |
-| Las propias y las de diseño | `python batuta.py --solo sc diseno` |
-| Actualizar las que ya tengo | `python batuta.py --reemplazar` |
-| Instalar en otra carpeta | `python batuta.py --destino ruta/skills` |
+| Ver qué haría, sin descargar nada | `python skillfonia.py --simular` |
+| Solo las cuatro que dirigen | `python skillfonia.py --solo sc` |
+| Las que dirigen y las de diseño | `python skillfonia.py --solo sc diseno` |
+| Poner las versiones de este repositorio en las que ya tengo | `python skillfonia.py --reemplazar` |
+| Instalar en otra carpeta | `python skillfonia.py --destino ruta/skills` |
 
-## Usar
+Para desinstalar una skill, borra su carpeta de `~/.claude/skills`.
+
+</details>
+
+## Qué puedes pedir
 
 Escribe el comando o pide la tarea con tus palabras.
 
 | Skill | Qué entrega | Prueba con |
 |---|---|---|
-| `/sc-skill-master` | Skills nuevas, evaluadas o mejoradas, y cuál conviene usar | "¿Qué skill uso para una presentación?" |
 | `/sc-plan` | Alcance, hitos, tareas, dependencias, riesgos y criterios de éxito | "Organiza el club de robótica por fases" |
 | `/sc-ui` | Brief, dirección visual, pantallas, accesibilidad y revisión | "Diseña la web de una cafetería de barrio" |
 | `/sc-video-gen` | Guion por escenas, storyboard, voz, subtítulos y control de calidad | "Reel de 30 s para el club de ciencias" |
+| `/sc-skill-master` | Skills nuevas, evaluadas o mejoradas, y cuál conviene usar | "¿Qué skill uso para una presentación?" |
 
 ## Cómo sale un solo diseño
 
-`sc-ui` llama a cada skill en su etapa y anota las decisiones en un único `DESIGN.md`. Solo una construye; las demás aportan o revisan.
+Varias skills de diseño a la vez suelen dar varias webs mezcladas. `sc-ui` hace entrar a cada una en su momento, como en una partitura. **Solo una construye**; las demás aportan antes o revisan después.
 
-```mermaid
-flowchart LR
-  A["Brief<br/>ux-design-principles<br/>lean-ux"] --> B["Dirección<br/>ui-ux-pro-max<br/>hallmark<br/>design-taste-frontend"]
-  B --> C["DESIGN.md<br/>una sola decisión"]
-  C --> D["Diseño<br/>una base construye<br/>web-typography<br/>refactoring-ui<br/>design-everyday-things<br/>microinteractions"]
-  D --> E["Revisión<br/>ux-heuristics<br/>ui-ux-fixer"]
-  E -->|corregir| D
-```
+<p align="center">
+  <img src="docs/partitura.png" alt="Partitura con once skills en filas y cuatro etapas en compases: brief, dirección, diseño y revisión. sc-ui dirige de principio a fin, design-taste-frontend construye en la etapa de diseño y todo se anota en DESIGN.md. La tabla siguiente lo detalla." width="820" />
+</p>
 
-La base es taste para webs de empresa o producto, y Hallmark para otras páginas y pantallas nuevas. Si ya existe un diseño, manda el del proyecto. Las reglas completas están en [orquesta.md](skills/sc-ui/references/orquesta.md).
+| Etapa | Quién entra | Qué queda decidido |
+|---|---|---|
+| Brief | `ux-design-principles`, `lean-ux` | Para quién es y qué hay que comprobar |
+| Dirección | `ui-ux-pro-max`, `hallmark`, `design-taste-frontend` | Una idea, una paleta y una tipografía |
+| Diseño | La que construye, con `web-typography`, `refactoring-ui`, `design-everyday-things` y `microinteractions` | Pantallas y estados |
+| Revisión | `ux-heuristics`, `ui-ux-fixer` | Qué corregir antes de entregar |
 
-`sc-video-gen` hace lo mismo con el video: cierra guion y storyboard, y pasa la animación y el render a HyperFrames.
+La partitura muestra el caso de una web de empresa o producto, donde construye `design-taste-frontend`. En otras páginas y pantallas nuevas construye `hallmark`, y si ya existe un diseño, manda el del proyecto. Las reglas completas, incluido quién gana cuando dos se contradicen, están en [orquesta.md](skills/sc-ui/references/orquesta.md).
 
-## Qué instala Batuta y de quién es
+`sc-video-gen` sigue la misma idea: cierra guion y storyboard, y después pasa la animación y el render a HyperFrames.
+
+## Qué hace y qué no hace el instalador
+
+- **Usa versiones fijas.** Descarga el commit exacto anotado en [fuentes.json](fuentes.json). Si un autor cambia algo mañana, no te llega sin avisar.
+- **Conserva lo tuyo.** Si ya tienes una skill con ese nombre, no la toca. Con `--reemplazar` guarda antes una copia en `~/.claude/skills-respaldo`.
+- **No ejecuta nada de lo descargado** ni instala programas.
+- **Un fallo no arrastra al resto.** Vuelve a ejecutarlo y solo reintenta lo que falta.
+
+Una skill son instrucciones que Claude seguirá, y algunas incluyen scripts. Míralas antes de usarlas en un proyecto delicado.
+
+Algunas funciones necesitan programas aparte: Node.js 22 o posterior y Chrome para los verificadores de taste y para HyperFrames, y `ffmpeg` para revisar y exportar videos.
+
+## Autores
+
+Las cuatro `sc-*` son de este repositorio. Las otras quince son trabajo de sus autores: aquí no se copian, el instalador las descarga de su repositorio e incluye su licencia.
 
 | Skills | Autor | Licencia |
 |---|---|---|
-| `sc-*` | Este repositorio | |
 | `refactoring-ui`, `web-typography`, `ux-heuristics`, `design-everyday-things`, `microinteractions`, `lean-ux` | [wondelai/skills](https://github.com/wondelai/skills) | MIT |
 | `ux-design-principles` | [sbrudz/agent-skills](https://github.com/sbrudz/agent-skills) | MIT |
 | `ui-ux-fixer` | [nerdstalker/ui-ux-fixer](https://github.com/nerdstalker/ui-ux-fixer) | MIT |
@@ -65,32 +97,12 @@ La base es taste para webs de empresa o producto, y Hallmark para otras páginas
 | `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT |
 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 
-El trabajo de esas 15 skills es de sus autores. Este repositorio no las copia: Batuta las descarga del suyo e incluye su licencia.
-
-## Qué hace y qué no hace Batuta
-
-- **Versiones fijas.** Descarga el commit exacto anotado en [fuentes.json](fuentes.json), con el que se preparó este conjunto. Si un autor cambia algo mañana, no te llega sin avisar.
-- **Conserva lo tuyo.** Si ya tienes una skill con ese nombre, la deja como está. Con `--reemplazar` guarda antes una copia en `~/.claude/skills-respaldo`.
-- **No ejecuta nada de lo descargado** ni instala programas.
-- **Un fallo no arrastra al resto.** Vuelve a ejecutarlo y solo reintenta lo que falta.
-
-Una skill son instrucciones que Claude seguirá, y algunas incluyen scripts. Míralas antes de usarlas en un proyecto delicado.
-
-Para desinstalar una, borra su carpeta de `~/.claude/skills`.
-
-## Programas opcionales
-
-| Programa | Para qué |
-|---|---|
-| Node.js 22 o posterior y Chrome | Los verificadores de taste; HyperFrames |
-| `ffmpeg` | Revisar y exportar videos |
-
 ## Estado
 
 - **Comprobado en Windows 11:** instalación completa, conservación de las existentes, reemplazo con copia, fallo de descarga y estructura de las skills.
-- **Sin comprobar:** macOS y Linux, y con qué frecuencia se activan solas las `sc-*`. Los casos de prueba están en `evals/`.
+- **Sin comprobar:** macOS y Linux, un diseño o un video completos de principio a fin, y con qué frecuencia se activan solas las `sc-*`. Los casos de prueba están en la carpeta `evals/` de cada una.
 
-Comprobar una skill o un video:
+Dos comprobaciones que puedes usar por separado, desde la carpeta `skillfonia`:
 
 ```bash
 python skills/sc-skill-master/scripts/validar_skill.py skills/sc-plan
@@ -99,4 +111,4 @@ python skills/sc-video-gen/scripts/revisar_video.py video.mp4 --srt subtitulos.s
 
 ## Inspiración
 
-[Buenas prácticas de Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), de Anthropic, y [awesome-claude-code-skills-collections](https://github.com/zhuyansen/awesome-claude-code-skills-collections).
+Las skills parten de las [buenas prácticas de Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), de Anthropic, y de [awesome-claude-code-skills-collections](https://github.com/zhuyansen/awesome-claude-code-skills-collections). La forma de presentar este repositorio aprende de [Hallmark](https://github.com/Nutlope/hallmark), [Taste Skill](https://github.com/Leonxlnx/taste-skill), [Superpowers](https://github.com/obra/superpowers) y [Archify](https://github.com/tt-a1i/archify).
