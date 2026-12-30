@@ -135,7 +135,7 @@ Las cuatro `sc-*` y el instalador son de este repositorio, con licencia [MIT](LI
 
 ## Estado
 
-- **Comprobado en Windows 11:** instalación completa, conservación de las existentes, reemplazo con copia, fallo de descarga, estructura de las skills y [una página completa con `sc-ui`](#la-misma-página-con-y-sin-sc-ui) y un video completo con `sc-video-gen`, el del principio.
+- **Comprobado en Windows 11:** instalación completa, conservación de las existentes, reemplazo con copia, fallo de descarga, estructura de las skills, [una página completa con `sc-ui`](#la-misma-página-con-y-sin-sc-ui) y un video completo con `sc-video-gen`, el del principio.
 - **Sin comprobar:** macOS y Linux, un video renderizado con HyperFrames (el del principio usa Blender) y con qué frecuencia se activan solas las `sc-*`. Los casos de prueba están en la carpeta `evals/` de cada una.
 
 Dos comprobaciones que puedes usar por separado, desde la carpeta `skillfonia`:
