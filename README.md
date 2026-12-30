@@ -4,6 +4,10 @@
 
 **SkillFonia instala 19 skills para Claude Code que trabajan como una orquesta: cuatro dirigen y quince tocan.** Pides un plan, un diseño o un video y recibes una sola propuesta, no quince opiniones.
 
+https://github.com/user-attachments/assets/dd9a6bcb-99de-42a7-81a2-8ed77a4d3093
+
+<p align="center"><sub>Presentación de 27 segundos, con música. Hecha con <code>sc-video-gen</code> y Blender.</sub></p>
+
 [Instalar](#instalar) · [Qué puedes pedir](#qué-puedes-pedir) · [Cómo sale un solo diseño](#cómo-sale-un-solo-diseño) · [Con y sin sc-ui](#la-misma-página-con-y-sin-sc-ui) · [Seguridad](#qué-hace-y-qué-no-hace-el-instalador) · [Autores](#autores)
 
 ## Instalar
@@ -131,8 +135,8 @@ Las cuatro `sc-*` y el instalador son de este repositorio, con licencia [MIT](LI
 
 ## Estado
 
-- **Comprobado en Windows 11:** instalación completa, conservación de las existentes, reemplazo con copia, fallo de descarga, estructura de las skills y [una página completa con `sc-ui`](#la-misma-página-con-y-sin-sc-ui).
-- **Sin comprobar:** macOS y Linux, un video completo de principio a fin, y con qué frecuencia se activan solas las `sc-*`. Los casos de prueba están en la carpeta `evals/` de cada una.
+- **Comprobado en Windows 11:** instalación completa, conservación de las existentes, reemplazo con copia, fallo de descarga, estructura de las skills y [una página completa con `sc-ui`](#la-misma-página-con-y-sin-sc-ui) y un video completo con `sc-video-gen`, el del principio.
+- **Sin comprobar:** macOS y Linux, un video renderizado con HyperFrames (el del principio usa Blender) y con qué frecuencia se activan solas las `sc-*`. Los casos de prueba están en la carpeta `evals/` de cada una.
 
 Dos comprobaciones que puedes usar por separado, desde la carpeta `skillfonia`:
 
