@@ -4,7 +4,7 @@
 
 **SkillFonia instala 19 skills para Claude Code que trabajan como una orquesta: cuatro dirigen y quince tocan.** Pides un plan, un diseño o un video y recibes una sola propuesta, no quince opiniones.
 
-[Instalar](#instalar) · [Qué puedes pedir](#qué-puedes-pedir) · [Cómo sale un solo diseño](#cómo-sale-un-solo-diseño) · [Seguridad](#qué-hace-y-qué-no-hace-el-instalador) · [Autores](#autores)
+[Instalar](#instalar) · [Qué puedes pedir](#qué-puedes-pedir) · [Cómo sale un solo diseño](#cómo-sale-un-solo-diseño) · [Con y sin sc-ui](#la-misma-página-con-y-sin-sc-ui) · [Seguridad](#qué-hace-y-qué-no-hace-el-instalador) · [Autores](#autores)
 
 ## Instalar
 
@@ -72,6 +72,38 @@ La partitura muestra el caso de una web de empresa o producto, donde construye `
 
 `sc-video-gen` sigue la misma idea: cierra guion y storyboard, y después pasa la animación y el render a HyperFrames.
 
+## La misma página, con y sin `sc-ui`
+
+Página de presentación de [DeLey](https://github.com/BenjaminG-dev-sys/deley), un facturador electrónico para Ecuador. Las dos versiones usan los mismos textos, capturas y logo.
+
+<p align="center">
+  <img src="docs/comparacion-inicio.png" alt="Primera pantalla de las dos versiones. Sin skill: título centrado sobre un fondo degradado y, debajo, la captura entera de la app en pequeño, cortada por el borde de la pantalla. Con sc-ui: título a la izquierda y la captura recortada y ampliada dentro de un talonario verde con hoja amarilla detrás." width="100%" />
+</p>
+
+| | Sin skill | Con `sc-ui` |
+|---|---|---|
+| Textos del contenido presentes | 48 de 48 | 48 de 48 |
+| Texto de 20 px de la app, tal como se ve en las capturas del móvil | 3,6–5 px | 10,7–13,2 px |
+| Textos por debajo del contraste mínimo (4,5:1) | 2 | 0 |
+| Letra más pequeña de la página | 14,4 px | 16 px |
+| Menú en el móvil | No aparece | Funciona |
+| Transiciones con movimiento reducido activado | 8 | 0 |
+| Alto de la página en escritorio | 4197 px | 4551 px |
+| Fuentes descargadas | 0 kB | 66 kB |
+
+<details>
+<summary>Ver las páginas completas, en escritorio y en móvil</summary>
+
+<br>
+
+<img src="docs/comparacion-escritorio.jpg" alt="Las dos páginas completas en escritorio. Sin skill: tarjetas iguales con emojis y capturas en miniatura. Con sc-ui: lista con líneas de factura, capturas ampliadas y pasos como talones recortables." width="100%" />
+
+<img src="docs/comparacion-movil.jpg" alt="Las dos páginas completas en móvil. Sin skill, las capturas de la app se ven enteras y muy pequeñas. Con sc-ui, cada captura muestra solo la parte que se explica, a un tamaño legible." width="100%" />
+
+</details>
+
+**Qué demuestra y qué no.** Es una sola página y las dos versiones las hizo la misma sesión de Claude, así que no es una prueba independiente. La versión sin skill se escribió primero, de una pasada, y no se volvió a tocar; la de `sc-ui` pasó por su etapa de revisión y corrección. No la han probado usuarios reales ni un lector de pantalla.
+
 ## Qué hace y qué no hace el instalador
 
 - **Usa versiones fijas.** Descarga el commit exacto anotado en [fuentes.json](fuentes.json). Si un autor cambia algo mañana, no te llega sin avisar.
@@ -99,8 +131,8 @@ Las cuatro `sc-*` y el instalador son de este repositorio, con licencia [MIT](LI
 
 ## Estado
 
-- **Comprobado en Windows 11:** instalación completa, conservación de las existentes, reemplazo con copia, fallo de descarga y estructura de las skills.
-- **Sin comprobar:** macOS y Linux, un diseño o un video completos de principio a fin, y con qué frecuencia se activan solas las `sc-*`. Los casos de prueba están en la carpeta `evals/` de cada una.
+- **Comprobado en Windows 11:** instalación completa, conservación de las existentes, reemplazo con copia, fallo de descarga, estructura de las skills y [una página completa con `sc-ui`](#la-misma-página-con-y-sin-sc-ui).
+- **Sin comprobar:** macOS y Linux, un video completo de principio a fin, y con qué frecuencia se activan solas las `sc-*`. Los casos de prueba están en la carpeta `evals/` de cada una.
 
 Dos comprobaciones que puedes usar por separado, desde la carpeta `skillfonia`:
 
